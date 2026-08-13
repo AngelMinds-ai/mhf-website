@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Mental Help Foundation — design tokens
+
+   One warm, light palette. Established mental-health charities (Mind, NAMI,
+   Samaritans, StrongMinds) ship a single light identity — dark surfaces are
+   reserved for the footer. Components never reference a raw colour; they
+   reference a role (paper, ink, brand, line …).
+
+   The site intentionally has NO dark mode: a near-black charity site reads as
+   a developer tool, and crisis information must look the same for everyone.
+--------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* Brand — sampled from the MHF mark (green brain-tree) */
+  --brand-50: #eef7ec;
+  --brand-100: #ddedd6;
+  --brand-300: #8ecb82;
+  --brand-500: #4ea33f;
+  --brand-600: #2e6b27;
+  --brand-700: #275b22;
+  --brand-900: #14351a;
+
+  /* Forest — footer + one deep band, a true warm green (never near-black) */
+  --forest-900: #123723;
+  --forest-800: #16412a;
+  --forest-700: #1d5234;
+
+  /* Terracotta — the warm giving colour, reserved for Donate and urgency */
+  --clay-500: #c2603c;
+  --clay-600: #a9502c;
+  --clay-700: #8c3f21;
+
+  /* Marigold — the giving colour: Donate buttons, impact numerals on deep,
+     the heading underline. Always paired with forest ink, never used as text. */
+  --sun-400: #e9b44c;
+  --sun-500: #d9a032;
+  --sun-100: #f9edd2;
+
+  /* Supporting hues for programme identity — 500s for fills and dots,
+     700s for text on light grounds (all ≥ 4.5:1 on white) */
+  --indigo-500: #45568f;
+  --indigo-700: #37456f;
+  --amber-500: #b7802c;
+  --amber-700: #7d5a1a;
+  --teal-500: #2b7f79;
+  --teal-700: #1f625d;
+  --plum-500: #7a4570;
+  --plum-700: #63385b;
+
+  /* Semantic */
+  --paper: #fbf7ef;
+  --paper-raised: #ffffff;
+  --paper-sunken: #f4eddf;
+  --tint-green: #edf5e9;
+  --tint-blush: #f9efe8;
+  --ink: #26332b;
+  --ink-soft: #44534a;
+  --ink-muted: #4e5d52;
+  --line: #e6dfce;
+  --line-strong: #cfc7b0;
+  --brand: var(--brand-600);
+  --brand-ink: var(--brand-700);
+  --on-brand: #ffffff;
+  --accent: var(--clay-600);
+  --accent-soft: var(--clay-500);
+  --deep: var(--forest-800);
+  --on-deep: #f2f7ee;
+  --on-deep-muted: #b8cdba;
+  --deep-line: #2a5c3c;
+  --ring: var(--brand-500);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunken: var(--paper-sunken);
+  --color-tint-green: var(--tint-green);
+  --color-tint-blush: var(--tint-blush);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-sun: var(--sun-400);
+  --color-sun-500: var(--sun-500);
+  --color-deep: var(--deep);
+  --color-on-deep: var(--on-deep);
+  --color-on-deep-muted: var(--on-deep-muted);
+  --color-deep-line: var(--deep-line);
+
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-300: var(--brand-300);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-900: var(--brand-900);
+  --color-forest-800: var(--forest-800);
+  --color-forest-900: var(--forest-900);
+  --color-sun-100: var(--sun-100);
+
+  --color-p-green: var(--brand-500);
+  --color-p-clay: var(--clay-500);
+  --color-p-indigo: var(--indigo-500);
+  --color-p-amber: var(--amber-500);
+  --color-p-teal: var(--teal-500);
+  --color-p-plum: var(--plum-500);
+
+  --color-p-green-ink: var(--brand-600);
+  --color-p-clay-ink: var(--clay-600);
+  --color-p-indigo-ink: var(--indigo-700);
+  --color-p-amber-ink: var(--amber-700);
+  --color-p-teal-ink: var(--teal-700);
+  --color-p-plum-ink: var(--plum-700);
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.5rem, 5.2vw, 4.5rem);
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.015em;
+
+  --text-h1: clamp(2.125rem, 4.2vw, 3.4rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.012em;
+
+  --text-h2: clamp(1.7rem, 3vw, 2.6rem);
+  --text-h2--line-height: 1.14;
+  --text-h2--letter-spacing: -0.01em;
+
+  --text-h3: clamp(1.25rem, 1.9vw, 1.55rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.005em;
+
+  --text-lede: clamp(1.075rem, 1.5vw, 1.275rem);
+  --text-lede--line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------- */
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/*
+ * One easing curve for every interactive transition on the site. Leads fast
+ * and settles slowly, which is what makes hover and focus feel "smooth".
+ */
+a,
+button,
+input,
+select,
+textarea,
+[class*="transition"] {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::selection {
+  background: var(--brand-500);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* In @layer base so colour/font utilities on the same element still win. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 540;
+    /* Fraunces' SOFT axis rounds the serifs — warmer, less editorial-sharp */
+    font-variation-settings: "SOFT" 75, "WONK" 0;
+  }
+
+  /* Label above section headings — sentence-cased and quiet, not a system tag */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--brand-600);
+  }
+}
+
+/* Hand-drawn squiggle that sits under an eyebrow — the "green thread" motif.
+   It replaces the old hard 2px rule everywhere. */
+.rule::before {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 0.5rem;
+  margin-bottom: 0.8rem;
+  background-color: var(--brand-500);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8c12-8 18-8 30 0s18 8 30 0 18-8 30 0 14 6 26 0' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8c12-8 18-8 30 0s18 8 30 0 18-8 30 0 14 6 26 0' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* Marigold squiggle underline for one highlighted word in a heading */
+.underline-thread {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8c12-8 18-8 30 0s18 8 30 0 18-8 30 0 14 6 26 0' fill='none' stroke='%23e9b44c' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.18em;
+  padding-bottom: 0.12em;
+}
+
+/* Very pale organic shape used as static background decoration */
+.blob-decor {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 58% 42% 55% 45% / 48% 55% 45% 52%;
+}
+
+/* Subtle paper grain — keeps large flat areas from looking like a template */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll reveal — progressive enhancement only.
+
+   `.reveal` sets NO opacity of its own, so the default rendering is visible.
+   The fade is added exclusively inside the @supports block below, driven by
+   scroll position rather than time, so it also paints correctly in a
+   background tab or a screenshot.
+--------------------------------------------------------------------------- */
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 2% cover 20%;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Arc-gallery hero cards. Cards are fully visible by default; the rise-in
+   plays only when motion is allowed, and `both` fill means a frozen frame
+   still ends composed.
+--------------------------------------------------------------------------- */
+
+@keyframes arc-card-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 62%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arc-card {
+    animation: arc-card-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
