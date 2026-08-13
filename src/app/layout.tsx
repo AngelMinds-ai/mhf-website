@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { site } from "@/content/site";
 import { organizationJsonLd } from "@/content/organization";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 /**
  * Organization JSON-LD: makes the Foundation → America/Africa → country
@@ -96,6 +97,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <SpeedInsights />
       </body>
     </html>
   );
