@@ -4,7 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { site } from "@/content/site";
-import { organizationJsonLd } from "@/content/organization";
+import { graph, siteWideNodes } from "@/lib/schema";
 
 /**
  * Organization JSON-LD: makes the Foundation → America/Africa → country
@@ -12,14 +12,7 @@ import { organizationJsonLd } from "@/content/organization";
  * declared here even before their sites go live — activating a domain later
  * requires no markup change.
  */
-const orgJsonLd = organizationJsonLd({
-  siteUrl: site.url,
-  description: site.description,
-  motto: site.motto,
-  ein: site.legal.ein,
-  email: site.contact.email,
-  telephone: site.contact.phone,
-});
+const siteJsonLd = graph(siteWideNodes());
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -83,7 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
         <a
           href="#main"

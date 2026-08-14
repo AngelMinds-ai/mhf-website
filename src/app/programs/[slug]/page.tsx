@@ -17,8 +17,17 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { accentClasses } from "@/components/ui/accents";
 import { DomainChip } from "@/components/ui/DomainChip";
 import { programBySlug, programs } from "@/content/programs";
+import { angelMindsFaq } from "@/content/faq";
+import { Faq } from "@/components/ui/Faq";
 import { branches } from "@/content/organization";
 import { cn } from "@/lib/cn";
+import {
+  breadcrumbNode,
+  graph,
+  ids,
+  programNodes,
+  webPageNode,
+} from "@/lib/schema";
 
 export function generateStaticParams() {
   return programs.map((p) => ({ slug: p.slug }));
@@ -31,8 +40,9 @@ export async function generateMetadata({
   const program = programBySlug(slug);
   if (!program) return {};
   return {
-    title: `${program.name} — ${program.role}`,
-    description: program.whatItIs,
+    title: program.seo.title,
+    description: program.seo.description,
+    alternates: { canonical: `/programs/${program.slug}` },
   };
 }
 
@@ -43,6 +53,30 @@ export default async function ProgramPage({
   const program = programBySlug(slug);
   if (!program) notFound();
 
+  const crumbs = [
+    { label: "Home", href: "/" },
+    { label: "Programs", href: "/programs" },
+    { label: program.name },
+  ];
+  const path = `/programs/${program.slug}`;
+  // FAQ schema only where genuine recurring questions exist — AngelMinds draws
+  // the most "is this a therapist / is this a chatbot" confusion.
+  const faq = program.slug === "angelminds" ? angelMindsFaq : undefined;
+  const programJsonLd = graph(
+    programNodes(program),
+    [breadcrumbNode(crumbs, path)],
+    webPageNode({
+      path,
+      name: program.seo.title,
+      description: program.seo.description,
+      aboutId: ids.program(program.slug),
+      hasBreadcrumb: true,
+      image: program.image,
+      imageAlt: program.imageAlt,
+      faq,
+    }),
+  );
+
   const a = accentClasses[program.accent];
   const related = program.connects
     .map((s) => programBySlug(s))
@@ -50,12 +84,13 @@ export default async function ProgramPage({
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(programJsonLd) }}
+      />
       <PageHero
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Programs", href: "/programs" },
-          { label: program.name },
-        ]}
+        breadcrumbs={crumbs}
         eyebrow={program.role}
         title={program.name}
         lede={program.kicker}
@@ -295,6 +330,8 @@ export default async function ProgramPage({
           </ButtonRow>
         </Container>
       </Section>
+      {faq ? <Faq items={faq} tone="sunken" /> : null}
+
     </>
   );
 }

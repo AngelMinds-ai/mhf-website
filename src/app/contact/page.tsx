@@ -8,8 +8,10 @@ import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: `Reach Mental Help Foundation at ${site.contact.email} or ${site.contact.phone}.`,
+  alternates: { canonical: "/contact" },
+  title: "Contact Us: Email, Phone, Press",
+  description:
+    "Reach Mental Help Foundation at info@mentalhelpfoundation.org or +1 405 723 5068. Enquiries from people seeking help, partners, donors and journalists.",
 };
 
 const details = [

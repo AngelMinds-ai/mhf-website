@@ -14,6 +14,7 @@ import {
   countryBranchBySlug,
 } from "@/content/organization";
 import { programs } from "@/content/programs";
+import { breadcrumbNode, graph, ids, webPageNode } from "@/lib/schema";
 
 export function generateStaticParams() {
   return allCountryBranches.map((c) => ({ slug: c.slug }));
@@ -28,8 +29,11 @@ export async function generateMetadata({
   const branch = countryBranchBySlug(slug);
   if (!branch) return {};
   return {
-    title: branch.name,
-    description: `${branch.descriptor}. ${branch.profile}`,
+    // Absolute: the templated suffix would spend 25 characters repeating the
+    // brand instead of carrying the phrase people actually search for.
+    title: { absolute: branch.seo.title },
+    description: branch.seo.description,
+    alternates: { canonical: `/our-network/${branch.slug}` },
   };
 }
 
@@ -42,6 +46,25 @@ export default async function CountryBranchPage({
   const branch = countryBranchBySlug(slug);
   if (!branch) notFound();
 
+  const crumbs = [
+    { label: "Home", href: "/" },
+    { label: "Our network", href: "/our-network" },
+    { label: branch.name },
+  ];
+  const path = `/our-network/${branch.slug}`;
+  const branchJsonLd = graph(
+    [breadcrumbNode(crumbs, path)],
+    webPageNode({
+      path,
+      name: branch.seo.title,
+      description: branch.seo.description,
+      aboutId: ids.countryBranch(branch.slug),
+      hasBreadcrumb: true,
+      image: branch.image,
+      imageAlt: branch.imageAlt,
+    }),
+  );
+
   const others = allCountryBranches.filter((c) => c.slug !== branch.slug);
   const parentLabel =
     branch.slug === "america" ? "Mental Help America" : "Mental Help Africa";
@@ -50,12 +73,13 @@ export default async function CountryBranchPage({
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(branchJsonLd) }}
+      />
       <PageHero
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Our network", href: "/our-network" },
-          { label: branch.name },
-        ]}
+        breadcrumbs={crumbs}
         eyebrow={branch.descriptor}
         title={
           <span className="flex items-center gap-4">

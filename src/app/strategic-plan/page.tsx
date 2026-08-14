@@ -9,9 +9,10 @@ import { programs } from "@/content/programs";
 import { ambition2032, choices, messages, site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: `Strategic plan ${site.planPeriod}`,
+  alternates: { canonical: "/strategic-plan" },
+  title: "Strategic Plan 2026\u20132032",
   description:
-    "A seven-year framework for connected, dignified and measurable impact across two primary branches, six countries and six Foundation-wide programs.",
+    "Our seven-year framework: goals, objectives and accountability rules across two primary branches, six countries and six Foundation-wide programs.",
 };
 
 const decisionTest = [

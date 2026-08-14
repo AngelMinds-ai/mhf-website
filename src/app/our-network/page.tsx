@@ -22,9 +22,10 @@ import {
 } from "@/content/organization";
 
 export const metadata: Metadata = {
-  title: "Our network",
+  alternates: { canonical: "/our-network" },
+  title: "Our Network: Where We Work",
   description:
-    "Mental Help Foundation works through two primary branches: Mental Help America in the United States and Mental Help Africa across Africa, with country branches in Cameroon, South Africa, Ghana, Kenya and Nigeria.",
+    "Two primary branches \u2014 Mental Help America and Mental Help Africa \u2014 with country branches in Cameroon, South Africa, Ghana, Kenya and Nigeria. See each one.",
 };
 
 const initiativeIcons = {

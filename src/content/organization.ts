@@ -68,6 +68,10 @@ export type CountryBranch = {
   focus: string[];
   image: string;
   imageAlt: string;
+  /** Search metadata. Titles here are ABSOLUTE — "Mental Help Cameroon |
+   *  Mental Help Foundation" wastes 25 characters repeating the brand when the
+   *  searched phrase ("mental health in Cameroon") could occupy them. */
+  seo: { title: string; description: string };
   note?: string;
 };
 
@@ -105,6 +109,11 @@ const americaBranch: CountryBranch = {
   ],
   image: "/img/v2/branch-america.jpg",
   imageAlt: "A support group sharing together in a warm, light-filled room.",
+  seo: {
+    title: "Mental Help America: US Mental Health Nonprofit",
+    description:
+      "Mental Help America is Mental Help Foundation in the United States, running all six programs with community organisations, clinicians, campuses and services.",
+  },
 };
 
 const africaCountryBranches: CountryBranch[] = [
@@ -128,6 +137,11 @@ const africaCountryBranches: CountryBranch[] = [
     ],
     image: "/img/v2/country-cameroon.jpg",
     imageAlt: "A busy open-air market in Cameroon.",
+  seo: {
+    title: "Mental Help Cameroon: Mental Health in Cameroon",
+    description:
+      "Mental Help Cameroon is Mental Help Foundation in Cameroon: bilingual education, support for displaced families and safeguarding-led care for survivors.",
+  },
     note: "Conflict-sensitive operating requirements apply: neutral humanitarian language, multi-source verification, protection of staff and partner identities, and no publication of beneficiary location or movement.",
   },
   {
@@ -150,6 +164,11 @@ const africaCountryBranches: CountryBranch[] = [
     ],
     image: "/img/v2/country-south-africa.jpg",
     imageAlt: "A youth brass band parading through a South African town.",
+  seo: {
+    title: "Mental Help South Africa: Mental Health in South Africa",
+    description:
+      "Mental Help South Africa is Mental Help Foundation in South Africa: youth and family education, substance-use support and trusted local referral partners.",
+  },
   },
   {
     slug: "ghana",
@@ -171,6 +190,11 @@ const africaCountryBranches: CountryBranch[] = [
     ],
     image: "/img/v2/country-ghana.jpg",
     imageAlt: "Smiling children together in Ada Foah, Ghana.",
+  seo: {
+    title: "Mental Help Ghana: Mental Health in Ghana",
+    description:
+      "Mental Help Ghana is Mental Help Foundation in Ghana: mental health literacy, family engagement, anti-stigma media and a referral network built first.",
+  },
   },
   {
     slug: "kenya",
@@ -192,6 +216,11 @@ const africaCountryBranches: CountryBranch[] = [
     ],
     image: "/img/v2/country-kenya.jpg",
     imageAlt: "Two students laughing together outdoors in Kenya.",
+  seo: {
+    title: "Mental Help Kenya: Mental Health in Kenya",
+    description:
+      "Mental Help Kenya is Mental Help Foundation in Kenya: youth and digital education, supervised community supporters, and school and faith partnerships.",
+  },
   },
   {
     slug: "nigeria",
@@ -214,6 +243,11 @@ const africaCountryBranches: CountryBranch[] = [
     image: "/img/v2/country-nigeria.jpg",
     imageAlt:
       "A woman in a golden traditional dress walking through a street in Benin City, Nigeria.",
+  seo: {
+    title: "Mental Help Nigeria: Mental Health in Nigeria",
+    description:
+      "Mental Help Nigeria is Mental Help Foundation in Nigeria: media and youth engagement, addiction response and locally governed community support networks.",
+  },
   },
 ];
 
@@ -303,53 +337,4 @@ export const africaInitiatives: AfricaInitiative[] = [
   },
 ];
 
-/* ------------------------------------------------------------------ *
- * Structured data
- * ------------------------------------------------------------------ */
 
-export function organizationJsonLd(opts: {
-  siteUrl: string;
-  description: string;
-  motto: string;
-  ein: string;
-  email: string;
-  telephone: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "NGO",
-    name: foundation.name,
-    alternateName: foundation.shortName,
-    url: `https://${foundation.domain}`,
-    logo: `${opts.siteUrl}/brand/logo-mhf.png`,
-    slogan: opts.motto,
-    description: opts.description,
-    taxID: opts.ein,
-    email: opts.email,
-    telephone: opts.telephone,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Houston",
-      addressRegion: "TX",
-      addressCountry: "US",
-    },
-    subOrganization: branches.map((b) => ({
-      "@type": "NGO",
-      name: b.name,
-      description: b.descriptor,
-      url: `https://${b.domain}`,
-      parentOrganization: { "@type": "NGO", name: foundation.name },
-      ...(b.slug === "africa"
-        ? {
-            subOrganization: b.countryBranches.map((c) => ({
-              "@type": "NGO",
-              name: c.name,
-              description: c.descriptor,
-              url: `https://${c.domain}`,
-              areaServed: c.country,
-            })),
-          }
-        : { areaServed: "United States" }),
-    })),
-  };
-}

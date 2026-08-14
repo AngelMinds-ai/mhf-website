@@ -9,9 +9,10 @@ import { DonateWidget } from "@/components/ui/DonateWidget";
 import { donation, site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Donate",
+  alternates: { canonical: "/donate" },
+  title: "Donate to Support Mental Health",
   description:
-    "Give securely to Mental Help Foundation. Verified needs, a specific plan, transparent use of funds and evidence of what changed.",
+    "Give securely to a 501(c)(3) mental health nonprofit. Verified needs, a written use-of-funds plan, restricted-fund controls and evidence of what changed.",
 };
 
 const provides = [

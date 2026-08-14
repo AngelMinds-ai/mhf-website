@@ -5,6 +5,9 @@ import { Container, Section, SectionHead } from "@/components/ui/Section";
 import { PageHero } from "@/components/ui/PageHero";
 import { CrisisNote } from "@/components/ui/CrisisNote";
 import { RegionChooser } from "@/components/ui/RegionChooser";
+import { Faq } from "@/components/ui/Faq";
+import { getHelpFaq } from "@/content/faq";
+import { breadcrumbNode, graph, webPageNode } from "@/lib/schema";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { accentClasses } from "@/components/ui/accents";
@@ -13,9 +16,10 @@ import { handoff, scopeBoundary } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
-  title: "Get help",
+  alternates: { canonical: "/get-help" },
+  title: "Get Mental Health Support",
   description:
-    "A trusted first step, practical stabilisation, accurate information and connection to the right level of support — without shame.",
+    "Not sure where to start? Talk to a trained non-clinical supporter, get practical help, and be connected onward. In the US, call or text 988 in a crisis.",
 };
 
 const can = [
@@ -36,11 +40,30 @@ const cannot = [
   "Promise confidentiality where safety exceptions apply",
 ];
 
+const crumbs = [{ label: "Home", href: "/" }, { label: "Get help" }];
+
+const jsonLd = graph(
+  [breadcrumbNode(crumbs, "/get-help")],
+  webPageNode({
+    path: "/get-help",
+    name: "Get Mental Health Support",
+    description:
+      "Not sure where to start? Talk to a trained non-clinical supporter, get practical help, and be connected onward. In the US, call or text 988 in a crisis.",
+    hasBreadcrumb: true,
+    faq: getHelpFaq,
+  }),
+);
+
 export default function GetHelpPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHero
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Get help" }]}
+        breadcrumbs={crumbs}
         eyebrow="For people and families"
         title="A first step that should feel safe"
         image="/img/v2/get-help.jpg"
@@ -186,6 +209,8 @@ export default function GetHelpPage() {
           </div>
         </Container>
       </Section>
+      <Faq items={getHelpFaq} tone="sunken" />
+
     </>
   );
 }

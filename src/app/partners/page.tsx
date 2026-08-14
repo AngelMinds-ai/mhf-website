@@ -7,9 +7,10 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { africaNetworkNote, africaBranchEntity } from "@/content/organization";
 
 export const metadata: Metadata = {
-  title: "Partner with us",
+  alternates: { canonical: "/partners" },
+  title: "Partner With Us: BridgeMinds",
   description:
-    "BridgeMinds Alliance turns partnership into practical access: referrals, shared resources, joint programs, technical expertise and co-funded responses.",
+    "Refer, co-deliver or co-fund with BridgeMinds Alliance. We screen for legal standing, safeguarding and service scope before any partnership is signed.",
 };
 
 const stages = [

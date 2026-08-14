@@ -53,6 +53,9 @@ export type Program = {
   siteLive?: boolean;
   image: string;
   imageAlt: string;
+  /** Search metadata. Kept separate from body copy: `whatItIs` is 300+ chars,
+   *  which is a virtue in JSON-LD and a truncated defect in a meta tag. */
+  seo: { title: string; description: string };
   accent: "green" | "clay" | "indigo" | "amber" | "teal" | "plum";
   /** Internal strategy detail — Strategic Plan page only. */
   strategy: { goal: string; objectives: string[] };
@@ -86,6 +89,11 @@ export const programs: Program[] = [
     imageAlt:
       "A woman recording community education content on her phone in a bright kitchen.",
     accent: "indigo",
+    seo: {
+      title: "My Mental Health: Education",
+      description:
+        "Plain-language mental health education, lived-experience storytelling and anti-stigma media in the languages communities use. Every piece ends with a next step.",
+    },
     strategy: {
       goal: "Increase mental health literacy, normalise help-seeking, reduce harmful stereotypes and equip people with practical knowledge about well-being, warning signs, support, care options and recovery.",
       objectives: [
@@ -153,6 +161,11 @@ export const programs: Program[] = [
     image: "/img/v2/program-angelminds.jpg",
     imageAlt: "Two people in a calm, unhurried conversation on a park bench.",
     accent: "green",
+    seo: {
+      title: "AngelMinds: Non-Clinical Support",
+      description:
+        "Talk to a trained, certified AngelMind \u2014 a non-clinical supporter who listens without judgment. AngelMinds do not diagnose, prescribe or replace therapy.",
+    },
     strategy: {
       goal: "Provide a safe, trained and supervised layer of human support that reduces isolation, improves help-seeking and connects people onward — without ever substituting for clinical care.",
       objectives: [
@@ -190,6 +203,11 @@ export const programs: Program[] = [
     imageAlt:
       "Two volunteers handing over a food parcel with care and eye contact.",
     accent: "clay",
+    seo: {
+      title: "Strangers Care: Practical Help",
+      description:
+        "Practical and psychosocial support for hunger, poverty, unemployment, housing loss, displacement and domestic violence \u2014 the pressures that block recovery.",
+    },
     strategy: {
       goal: "Reduce the material and social barriers that block recovery, with verification, safeguarding and financial controls strong enough to protect both people and donors.",
       objectives: [
@@ -229,6 +247,11 @@ export const programs: Program[] = [
     image: "/img/v2/program-helpme2.jpg",
     imageAlt: "A recovery support circle meeting together in a bright hall.",
     accent: "amber",
+    seo: {
+      title: "HelpMe2: Substance Use Support",
+      description:
+        "Substance use education, prevention, family support and recovery navigation \u2014 without shame. HelpMe2 connects you to qualified treatment, it does not treat.",
+    },
     strategy: {
       goal: "Reduce substance-related harm through prevention, family support and reliable navigation into qualified treatment and recovery services.",
       objectives: [
@@ -268,6 +291,11 @@ export const programs: Program[] = [
     imageAlt:
       "Two professionals from different organisations shaking hands across a meeting table.",
     accent: "teal",
+    seo: {
+      title: "BridgeMinds Alliance: Referrals",
+      description:
+        "A coordinated partner ecosystem for mental health, housing, protection, legal and recovery services, so a referral is a real pathway, not a phone number.",
+    },
     strategy: {
       goal: "Turn partnership into practical access, with coordinated referrals, shared safeguarding standards and measurable follow-through.",
       objectives: [
@@ -307,6 +335,11 @@ export const programs: Program[] = [
     imageAlt:
       "A counsellor using a tablet during a session with a client present.",
     accent: "plum",
+    seo: {
+      title: "MindFru: Clinician Technology",
+      description:
+        "Clinician-facing mental health technology for professional workflows, outcome measurement and responsibly governed AI. It never replaces clinical judgment.",
+    },
     strategy: {
       goal: "Give professionals technology that reduces friction, strengthens outcome tracking and supports better decisions under strong governance.",
       objectives: [

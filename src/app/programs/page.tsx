@@ -14,9 +14,10 @@ import {
 import { branches } from "@/content/organization";
 
 export const metadata: Metadata = {
-  title: "Programs",
+  alternates: { canonical: "/programs" },
+  title: "Our Six Mental Health Programs",
   description:
-    "My Mental Health, AngelMinds, Strangers Care, HelpMe2, BridgeMinds Alliance and MindFru — six Foundation-wide programs operating across Mental Help America, Mental Help Africa and all five African country branches.",
+    "My Mental Health, AngelMinds, Strangers Care, HelpMe2, BridgeMinds Alliance and MindFru \u2014 six programs that connect one person to a full support pathway.",
 };
 
 export default function ProgramsPage() {

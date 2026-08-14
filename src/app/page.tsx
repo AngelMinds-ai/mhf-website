@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { GetHelpStrip } from "@/components/home/Directory";
 import { GlobalNetwork } from "@/components/home/Network";
@@ -8,6 +9,19 @@ import {
   TrustSection,
   WhoWeAre,
 } from "@/components/home/Sections";
+
+/**
+ * The homepage declares its own canonical. It is NOT inherited from the root
+ * layout: Next.js hands a parent's `alternates` down to every descendant that
+ * does not set its own, so a layout-level canonical of "/" would quietly
+ * canonicalise any future page to the homepage and de-index it.
+ */
+export const metadata: Metadata = {
+  title: { absolute: "Mental Help Foundation | Global Mental Health Nonprofit" },
+  description:
+    "Mental Help Foundation is a global mental health nonprofit. Six programs, two branches \u2014 Mental Help America and Mental Help Africa. Find support or give.",
+  alternates: { canonical: "/" },
+};
 
 /**
  * Homepage sequence (fixed by the client brief):

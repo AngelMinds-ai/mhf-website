@@ -8,9 +8,10 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { CrisisNote } from "@/components/ui/CrisisNote";
 
 export const metadata: Metadata = {
-  title: "Get involved",
+  alternates: { canonical: "/get-involved" },
+  title: "Volunteer & Get Involved",
   description:
-    "A safe, supervised and meaningful way to help — with clear boundaries, training, campaigns and calls to action.",
+    "Train as an AngelMind, volunteer with a program, fundraise or campaign with us. Supervised roles, clear boundaries and training before any conversation.",
 };
 
 const routes = [

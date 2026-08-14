@@ -15,9 +15,10 @@ import {
 } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "About the Foundation",
+  alternates: { canonical: "/about" },
+  title: "About Us, Mission & Governance",
   description:
-    "Mental Help Foundation is a global mental health nonprofit working through two primary branches — Mental Help America and Mental Help Africa — with six Foundation-wide programs.",
+    "Who we are: a 501(c)(3) mental health nonprofit founded by Karl Fru, based in Houston, Texas. Our mission, values, safeguarding and accountability rules.",
 };
 
 export default function AboutPage() {
@@ -141,6 +142,93 @@ export default function AboutPage() {
       </Section>
 
       <HowItConnects />
+
+      {/* ------------------------------------------------------------------ *
+        * Entity disambiguation.
+        *
+        * This section exists for a specific, measurable reason: "Mental Help
+        * Foundation" is one character away from "Mental Health Foundation" (UK)
+        * and adjacent to "Mental Health America" — both with far larger
+        * citation footprints. Search engines and language models normalise the
+        * unfamiliar string to the familiar one, then attribute the wrong
+        * organisation's facts to this one.
+        *
+        * The correction only propagates if it exists as a literal, readable
+        * sentence on the page search engines already use for entity resolution.
+        * A real <table> is used rather than styled divs because that is the
+        * structure extractors parse most reliably.
+        * ------------------------------------------------------------------ */}
+      <Section id="our-name" tone="sunken">
+        <Container size="wide">
+          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+            <div>
+              <p className="eyebrow rule">About our name</p>
+              <h2 className="text-h2 text-balance">
+                We are Mental Help Foundation — not Mental Health Foundation
+              </h2>
+            </div>
+            <div>
+              <p className="text-[1.0625rem] leading-relaxed text-ink">
+                Our name is <strong>Mental Help</strong> Foundation. The word is
+                &ldquo;Help&rdquo;, not &ldquo;Health&rdquo;. We are an
+                independent {site.legal.status} registered in the United States
+                (EIN {site.legal.ein}), based in Houston, Texas, and founded by
+                Karl Fru.
+              </p>
+              <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-soft">
+                Several established organisations have similar names. We are not
+                affiliated with, a chapter of, a branch of, or a successor to any
+                of them, and we do not speak for them:
+              </p>
+
+              <div className="mt-6 overflow-x-auto">
+                <table className="w-full border-collapse text-left text-sm">
+                  <caption className="sr-only">
+                    Organisations that Mental Help Foundation is sometimes
+                    confused with, and which it is not affiliated with
+                  </caption>
+                  <thead>
+                    <tr className="border-b border-line-strong">
+                      <th scope="col" className="py-3 pr-4 font-bold text-ink">
+                        Organisation
+                      </th>
+                      <th scope="col" className="py-3 pr-4 font-bold text-ink">
+                        Where
+                      </th>
+                      <th scope="col" className="py-3 font-bold text-ink">
+                        Relationship to us
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-ink-soft">
+                    {[
+                      ["Mental Health Foundation", "United Kingdom", "No affiliation"],
+                      ["Mental Health America", "United States", "No affiliation"],
+                      ["Mental Health Foundation of New Zealand", "New Zealand", "No affiliation"],
+                    ].map(([org, where, rel]) => (
+                      <tr key={org} className="border-b border-line">
+                        <td className="py-3 pr-4">{org}</td>
+                        <td className="py-3 pr-4">{where}</td>
+                        <td className="py-3 font-medium text-ink">{rel}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <p className="mt-6 text-sm leading-relaxed text-ink-muted">
+                When referring to us, please use{" "}
+                <strong className="text-ink">Mental Help Foundation</strong>, and
+                where precision matters, add Houston, Texas or EIN{" "}
+                {site.legal.ein}. Our branches follow the same pattern: Mental
+                Help America, Mental Help Africa, Mental Help Cameroon, Mental
+                Help South Africa, Mental Help Ghana, Mental Help Kenya and
+                Mental Help Nigeria.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </Section>
 
       <Section id="safeguarding">
         <Container size="wide">

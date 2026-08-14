@@ -81,10 +81,15 @@ export function DonateWidget({ className }: { className?: string }) {
 
   return (
     <div className={cn("relative", className)}>
+      {/* The min-height lives HERE, in server-rendered markup, not on the
+          absolutely-positioned placeholder below. An `absolute inset-0` element
+          contributes no layout height, so reserving space there left the
+          prerendered page 0px tall and shifted ~544px on hydration — a large
+          CLS hit on the site's most important conversion page. */}
       <div
         ref={hostRef}
         className={cn(
-          "transition-opacity duration-500",
+          "min-h-[34rem] transition-opacity duration-500",
           ready ? "opacity-100" : "opacity-0",
           failed && "hidden",
         )}
@@ -92,7 +97,7 @@ export function DonateWidget({ className }: { className?: string }) {
 
       {/* Calm placeholder while the widget upgrades */}
       {!ready && !failed ? (
-        <div className="pointer-events-none absolute inset-0 flex min-h-[34rem] flex-col items-center justify-center gap-3 rounded-2xl bg-paper-sunken/60 text-ink-muted">
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl bg-paper-sunken/60 text-ink-muted">
           <Loader2 className="size-5 animate-spin" aria-hidden />
           <p className="text-sm font-medium">
             Loading the secure donation form…
